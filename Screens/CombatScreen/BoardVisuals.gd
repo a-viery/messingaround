@@ -301,6 +301,14 @@ func play_roll(result: RollResult, die: Dice, delay: float) -> void:
 	rolls_remaining -= 1
 
 
+# Updates shown faces after after-roll effects. Only touches dice whose face changed.
+func sync_faces(state: BoardState) -> void:
+	for dice_id: int in dice:
+		var dice_state := state.get_die(dice_id)
+		if dice_state != null and dice[dice_id].current_face != dice_state.rolled_face:
+			dice[dice_id].set_face(dice_state.rolled_face)
+
+
 func set_hand_drag_enabled(enabled: bool, state: BoardState) -> void:
 	for dice_id: int in dice:
 		var die: Dice = dice[dice_id]
@@ -397,11 +405,6 @@ func play_column_result(result: ColumnScoreResult, state: BoardState) -> void:
 	if result.opponent_score_change != 0:
 		await animate_score(enemy_score, result.opponent_score_change)
 
-	if player_saved:
-		await return_die_to_hand(result.player_die_id)
-
-	if opponent_saved:
-		await return_die_to_hand(result.opponent_die_id)
 	await get_tree().create_timer(0.25).timeout
 
 func play_decay_overlay(column: int) -> void:
@@ -488,18 +491,12 @@ func hide_column_highlight() -> void:
 	await tween.finished
 
 func start_round(results : Array[ActionResult], state: BoardState) -> void:
-	var decayed_dice: Array[int] = []
-	for dice_id: int in dice:
-		var dice_state := state.get_die(dice_id)
-		if dice_state == null:
-			continue
-		if dice_state.is_decayed:
-			decayed_dice.append(dice_id)
-	for dice_id: int in decayed_dice:
-		remove_die(dice_id)
 	for dice_id: int in dice:
 		return_die_to_hand(dice_id)
 	for die : Dice in dice.values():
+		# Dice hidden by their decay animation come back as their refreshed version.
+		if not die.visible:
+			die.restore()
 		die.set_face(0)
 		
 	await get_tree().create_timer(1.0).timeout

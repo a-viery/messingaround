@@ -208,6 +208,9 @@ func _on_rolls_finished() -> void:
 	if state.phase != BoardState.Phase.ROLL:
 		return
 
+	state.after_roll()
+	visuals.sync_faces(state)
+
 	state.phase = BoardState.Phase.ENEMY_SORT
 
 	# Player is locked while the enemy sorts.
@@ -230,7 +233,7 @@ func get_enemy_sort_swaps(input) -> Array[Vector2i]:
 	return enemy.sorter.sort(input)
 
 func queue_new_round() -> void:
-	if current_round >= MAX_ROUNDS or state.decay_counter() >= 6:
+	if current_round >= MAX_ROUNDS:
 		queue_new_game()
 	else:
 		current_round+=1

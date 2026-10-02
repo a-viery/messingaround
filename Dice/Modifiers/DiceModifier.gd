@@ -28,6 +28,9 @@ func show_description() -> String:
 func on_roll(_board: BoardState,_die: DiceState, result: RollResult) -> void:
 	return
 
+func on_after_roll(_board: BoardState,_die: DiceState, _result: ActionResult) -> void:
+	pass
+
 func on_decay(_board: BoardState,_die: DiceState, result: DecayResult) -> void:
 	return
 

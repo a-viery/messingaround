@@ -24,6 +24,7 @@ var team : Gameside
 
 # Gameplay Status
 var rolled_face: int = 0
+var rolled_index: int = -1
 var is_decayed: bool = false
 var to_be_saved_by: Array[DiceState] = []
 
@@ -32,22 +33,40 @@ static func create_dice_state_from_data(source: DiceData,assignment: int, side: 
 	state.team = side
 	state.data = source
 	state.id = assignment
-	state.modifier = source.modifier.duplicate(true)
-	state.faces = source.faces.duplicate(true)
-	state.face_mods = source.face_bonuses.duplicate()
+	state.refresh()
 
 	return state
+
+# Throws away everything this die gained during the battle and rebuilds it from its DiceData.
+func refresh() -> void:
+	modifier = data.modifier.duplicate(true)
+	faces = data.faces.duplicate()
+	face_mods = data.face_bonuses.duplicate()
+	is_decayed = false
 
 
 func roll(board: BoardState) -> RollResult:
 	var result := RollResult.new()
 	result.die = self
 	result.die_ID = self.id
-	result.old_face = randi_range(1, 6)
+	result.index = randi_range(0, faces.size() - 1)
+	result.old_face = faces[result.index]
 	modifier.on_roll(board, self, result)
 	if result.face == -1:
-		result.face = result.old_face
+		result.face = faces[result.index]
 	rolled_face = result.face
+	rolled_index = result.index
+
+	return result
+
+# Fires once every die on the board has rolled, before the enemy sorts.
+func on_after_roll(board: BoardState) -> ActionResult:
+	var result := ActionResult.new()
+
+	result.die = self
+	result.die_ID = self.id
+
+	modifier.on_after_roll(board, self, result)
 
 	return result
 

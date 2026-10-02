@@ -81,6 +81,10 @@ func _on_particle_animation_finished() -> void:
 func play_decay_animation() -> void:
 	mask_sprite.play("decay")
 
+func restore() -> void:
+	mask_sprite.play("stable")
+	show()
+
 func play_saving_animation() -> void:
 	particle_sprite.show()
 	particle_sprite.play("saving")

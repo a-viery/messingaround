@@ -182,6 +182,15 @@ func lock_in() -> Array[RollResult]:
 			roll_results.append(dice[slot.dice_id].roll(self))
 	return roll_results
 
+func after_roll() -> Array[ActionResult]:
+	var results : Array[ActionResult] = []
+
+	for slot: SlotState in player_slots + opponent_slots:
+		if slot.dice_id != -1:
+			results.append(dice[slot.dice_id].on_after_roll(self))
+
+	return results
+
 func sort_enemy_dice() -> void:
 	if phase != Phase.ENEMY_SORT:
 		return
@@ -281,7 +290,7 @@ func resolve_column(column: int) -> ColumnScoreResult:
 	return result
 
 func score_die(side: Side, die: DiceState) -> void:
-	var face_index := die.rolled_face - 1
+	var face_index := die.rolled_index
 	var result = ActionResult.new()
 	var face_bonus := 0.0
 
@@ -324,24 +333,12 @@ func resolve_decay_column(column: int, player_die: DiceState, opponent_die: Dice
 		result.opponent_score_change = opponent_score - old_score
 
 
-	# Mark column as decayed
-	player_slots[column].status = SlotState.Status.DECAYED
-	opponent_slots[column].status = SlotState.Status.DECAYED
-	result.column_decayed = true
-
-
 	# Log final state
 	result.player_score_after = player_score
 	result.opponent_score_after = opponent_score
 	result.player_saves_after = player_banked_saves
 	result.opponent_saves_after = opponent_banked_saves
-	
-	# Remove dice that ultimately weren't saved
-	if result.player_decay_result != null and not result.player_decay_result.saved:
-		remove_from_dice_pool(player_die)
-
-	if result.opponent_decay_result != null and not result.opponent_decay_result.saved:
-		remove_from_dice_pool(opponent_die)
+	# Unsaved dice are refreshed at the start of next round (see start_round).
 
 
 func consume_save(side: Side, die: DiceState, result: DecayResult) -> DecayResult:
@@ -368,19 +365,6 @@ func bank_save(side: Side, die: DiceState) -> void:
 	else:
 		opponent_banked_saves.append(die)
 
-func decay_counter() -> int:
-	var counter : int = 0
-	for slot in player_slots:
-		if slot.status == SlotState.Status.DECAYED:
-			counter+=1
-	return counter
-
-func remove_from_dice_pool(die : DiceState) -> void:
-	if die.team == DiceState.Gameside.Player:
-		player_dice.erase(die)
-	else:
-		opponent_dice.erase(die)
-
 func start_round() -> Array[ActionResult]:
 	phase = Phase.BUILD
 	player_banked_saves.clear()
@@ -388,10 +372,16 @@ func start_round() -> Array[ActionResult]:
 	# Reset round-specific dice state.
 	for die: DiceState in dice.values():
 		die.rolled_face = 0
+		die.rolled_index = -1
 
 	var results : Array[ActionResult]
 	for die: DiceState in dice.values():
 		results.append(die.on_round_end(self))
+
+	# Decayed dice come back as a fresh copy of their base data.
+	for die: DiceState in dice.values():
+		if die.is_decayed:
+			die.refresh()
 
 	# Remove dice from slots.
 	for slot: SlotState in player_slots:
