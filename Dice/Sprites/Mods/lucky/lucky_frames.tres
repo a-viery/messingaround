@@ -1,0 +1,119 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://5jgm1sa7vjrb"]
+
+[ext_resource type="Texture2D" uid="uid://4l7l8sac88xa" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_1.png" id="1_boh0o"]
+[ext_resource type="Texture2D" uid="uid://cqj1dsp0jeq7e" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_2.png" id="2_gsmwd"]
+[ext_resource type="Texture2D" uid="uid://dgf1opdw2m2jg" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_3.png" id="3_nh8of"]
+[ext_resource type="Texture2D" uid="uid://b1pbpyt13hedg" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_4.png" id="4_qvekm"]
+[ext_resource type="Texture2D" uid="uid://3suxfagnkjq1" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_5.png" id="5_s5osc"]
+[ext_resource type="Texture2D" uid="uid://ybwyef6hctx5" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_6.png" id="6_64ooy"]
+[ext_resource type="Texture2D" uid="uid://b0niytp2pgcac" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_7.png" id="7_jpm83"]
+[ext_resource type="Texture2D" uid="uid://ye1xxmexn28w" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_8.png" id="8_6gvbn"]
+[ext_resource type="Texture2D" uid="uid://64h1jglqgs1h" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_9.png" id="9_4ndaa"]
+[ext_resource type="Texture2D" uid="uid://05pmw3qqeug" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_10.png" id="10_dyxr1"]
+[ext_resource type="Texture2D" uid="uid://cp24adjtpvyk" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_11.png" id="11_dqq2j"]
+[ext_resource type="Texture2D" uid="uid://c6d36mu40qhvk" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_12.png" id="12_p3c12"]
+[ext_resource type="Texture2D" uid="uid://bhfd4sct33pd8" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_13.png" id="13_xbc1d"]
+[ext_resource type="Texture2D" uid="uid://cjyiklrb1rvsj" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_14.png" id="14_glvh8"]
+[ext_resource type="Texture2D" uid="uid://dkudttqo3v1ht" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_15.png" id="15_4ckmv"]
+[ext_resource type="Texture2D" uid="uid://cxltwinqajxl5" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_16.png" id="16_euw7d"]
+[ext_resource type="Texture2D" uid="uid://briwu14kokyfy" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_17.png" id="17_x4jxf"]
+[ext_resource type="Texture2D" uid="uid://drq4f7xefrcrg" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_18.png" id="18_n0efn"]
+[ext_resource type="Texture2D" uid="uid://bngwmttpqk8lq" path="res://Dice/Sprites/Mods/lucky/roll/Lucky_Roll_19.png" id="19_s8ais"]
+[ext_resource type="Texture2D" uid="uid://bfrxywjfg5vqg" path="res://Dice/Sprites/Mods/lucky/LUCKY_Neutral.png" id="20_ar406"]
+[ext_resource type="Texture2D" uid="uid://crcg1cdx3ixwk" path="res://Dice/Sprites/Mods/lucky/faces/Lucky_1.png" id="21_bdala"]
+[ext_resource type="Texture2D" uid="uid://b4il62rh1gl6x" path="res://Dice/Sprites/Mods/lucky/faces/Lucky_2.png" id="22_utpft"]
+[ext_resource type="Texture2D" uid="uid://nof7ujh3qbup" path="res://Dice/Sprites/Mods/lucky/faces/Lucky_3.png" id="23_vhtkd"]
+[ext_resource type="Texture2D" uid="uid://c4dm1ots73lcg" path="res://Dice/Sprites/Mods/lucky/faces/Lucky_4.png" id="24_omqv6"]
+[ext_resource type="Texture2D" uid="uid://b6up0xe85tdfv" path="res://Dice/Sprites/Mods/lucky/faces/Lucky_5.png" id="25_787yg"]
+[ext_resource type="Texture2D" uid="uid://cykfqkf77uu0n" path="res://Dice/Sprites/Mods/lucky/faces/Lucky_6.png" id="26_40ab0"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_boh0o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gsmwd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nh8of")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qvekm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_s5osc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_64ooy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jpm83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_6gvbn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4ndaa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_dyxr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dqq2j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_p3c12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xbc1d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_glvh8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_4ckmv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_euw7d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_x4jxf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_n0efn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_s8ais")
+}],
+"loop": 0,
+"name": &"roll",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_ar406")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_bdala")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_utpft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_vhtkd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_omqv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_787yg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_40ab0")
+}],
+"loop": 1,
+"name": &"stable",
+"speed": 0.0
+}]

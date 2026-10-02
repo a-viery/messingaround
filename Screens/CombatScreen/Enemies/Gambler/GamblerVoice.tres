@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceType" format=3 uid="uid://uix78hbrwpl5"]
+
+[ext_resource type="AudioStream" uid="uid://86ehnppj5mv3" path="res://Screens/CombatScreen/Enemies/Gambler/Voice/Laments/Lament.ogg" id="1_1h6uv"]
+[ext_resource type="Script" uid="uid://caqx4bl7r7hme" path="res://Screens/CombatScreen/Enemies/VoiceType.gd" id="1_b3qnl"]
+[ext_resource type="AudioStream" uid="uid://65widwwolum7" path="res://Screens/CombatScreen/Enemies/Gambler/Voice/LongWords/Ecayday.ogg" id="2_66f16"]
+[ext_resource type="AudioStream" uid="uid://do0srlnttndyn" path="res://Screens/CombatScreen/Enemies/Gambler/Voice/LongWords/Olray1.ogg" id="3_im8cv"]
+[ext_resource type="AudioStream" uid="uid://wdm6wfh3yioi" path="res://Screens/CombatScreen/Enemies/Gambler/Voice/LongWords/Olray2.ogg" id="4_owls6"]
+[ext_resource type="AudioStream" uid="uid://ty1hlbftlu0i" path="res://Screens/CombatScreen/Enemies/Gambler/Voice/ShortWords/Buzz.ogg" id="5_veh2u"]
+[ext_resource type="AudioStream" uid="uid://b4c55w3cvhdge" path="res://Screens/CombatScreen/Enemies/Gambler/Voice/ShortWords/Da.ogg" id="8_owls6"]
+[ext_resource type="AudioStream" uid="uid://1ndkm6ljhe66" path="res://Screens/CombatScreen/Enemies/Gambler/Voice/ShortWords/Ice.ogg" id="9_veh2u"]
+[ext_resource type="AudioStream" uid="uid://2xn1tdn5vwct" path="res://Screens/CombatScreen/Enemies/Gambler/Voice/ShortWords/Oll.ogg" id="10_j2grt"]
+
+[resource]
+script = ExtResource("1_b3qnl")
+Laments = Array[AudioStream]([ExtResource("1_1h6uv")])
+Longs = Array[AudioStream]([ExtResource("2_66f16"), ExtResource("3_im8cv"), ExtResource("4_owls6")])
+Shorts = Array[AudioStream]([ExtResource("5_veh2u"), ExtResource("8_owls6"), ExtResource("10_j2grt"), ExtResource("9_veh2u")])
+metadata/_custom_type_script = "uid://caqx4bl7r7hme"

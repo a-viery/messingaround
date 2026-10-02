@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c36g7qfwow64g"]
+
+[ext_resource type="Script" uid="uid://b73g2nwg66uu3" path="res://Dice/Dice.gd" id="1_yynlm"]
+
+[node name="Dice" type="Node2D" unique_id=159313491]
+script = ExtResource("1_yynlm")
+
+[node name="MainSprite" type="AnimatedSprite2D" parent="." unique_id=1775351008]

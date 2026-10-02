@@ -1,0 +1,58 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bc3asqped8mf5"]
+
+[ext_resource type="Texture2D" uid="uid://d1owtquurw0cq" path="res://Dice/Sprites/DecayAnimation/0.png" id="1_wb8wj"]
+[ext_resource type="Texture2D" uid="uid://c4la368s0hiwg" path="res://Dice/Sprites/DecayAnimation/1.png" id="2_nbrtb"]
+[ext_resource type="Texture2D" uid="uid://btscs7277k6fu" path="res://Dice/Sprites/DecayAnimation/2.png" id="3_46ebc"]
+[ext_resource type="Texture2D" uid="uid://7315d1jvoy7s" path="res://Dice/Sprites/DecayAnimation/3.png" id="4_0rd8t"]
+[ext_resource type="Texture2D" uid="uid://cxtc3o6u43xce" path="res://Dice/Sprites/DecayAnimation/4.png" id="5_2lf88"]
+[ext_resource type="Texture2D" uid="uid://fqkftrqn3ux6" path="res://Dice/Sprites/DecayAnimation/5.png" id="6_x72ig"]
+[ext_resource type="Texture2D" uid="uid://b85n8mle05vkv" path="res://Dice/Sprites/DecayAnimation/6.png" id="7_4cmok"]
+[ext_resource type="Texture2D" uid="uid://cfjyoow7e4d1l" path="res://Dice/Sprites/DecayAnimation/7.png" id="8_uhwno"]
+[ext_resource type="Texture2D" uid="uid://cc2e8el3j1vwm" path="res://Dice/Sprites/DecayAnimation/8.png" id="9_6cvci"]
+[ext_resource type="Texture2D" uid="uid://dvc2lp3imxksh" path="res://Dice/Sprites/DecayAnimation/9.png" id="10_hx263"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wb8wj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nbrtb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_46ebc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0rd8t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2lf88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_x72ig")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4cmok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uhwno")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_6cvci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hx263")
+}],
+"loop": 0,
+"name": &"decay",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wb8wj")
+}],
+"loop": 1,
+"name": &"stable",
+"speed": 0.0
+}]

@@ -1,0 +1,96 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bwsfomurank4x"]
+
+[ext_resource type="Texture2D" uid="uid://d4aw1b43ttw1g" path="res://Dice/Sprites/ParticleEffects/SavedAnimation/saved_1.png" id="1_pants"]
+[ext_resource type="Texture2D" uid="uid://cy2erjcvcq1kw" path="res://Dice/Sprites/ParticleEffects/SavedAnimation/saved_2.png" id="2_8psat"]
+[ext_resource type="Texture2D" uid="uid://cdk06uqcp5tj4" path="res://Dice/Sprites/ParticleEffects/SavedAnimation/saved_3.png" id="3_ap14o"]
+[ext_resource type="Texture2D" uid="uid://cny00r6exlfq" path="res://Dice/Sprites/ParticleEffects/SavedAnimation/saved_4.png" id="4_x8cio"]
+[ext_resource type="Texture2D" uid="uid://cqm0icc2t7wfe" path="res://Dice/Sprites/ParticleEffects/SavedAnimation/saved_5.png" id="5_3knmo"]
+[ext_resource type="Texture2D" uid="uid://cxmnmpfj0boje" path="res://Dice/Sprites/ParticleEffects/SavedAnimation/saved_6.png" id="6_wghwe"]
+[ext_resource type="Texture2D" uid="uid://om6vtajju13o" path="res://Dice/Sprites/ParticleEffects/SavedAnimation/saved_7.png" id="7_r3xrd"]
+[ext_resource type="Texture2D" uid="uid://blo8njbc1dqam" path="res://Dice/Sprites/ParticleEffects/SavedAnimation/saved_8.png" id="8_bclua"]
+[ext_resource type="Texture2D" uid="uid://b5lyh8b7t6qlh" path="res://Dice/Sprites/ParticleEffects/SavedAnimation/saved_9.png" id="9_301d0"]
+[ext_resource type="Texture2D" uid="uid://cxy2lbm8vr8tj" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_1.png" id="10_fg2be"]
+[ext_resource type="Texture2D" uid="uid://bhlyueimbcqi6" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_2.png" id="11_dhf84"]
+[ext_resource type="Texture2D" uid="uid://ceterp72dvrd0" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_3.png" id="12_182f0"]
+[ext_resource type="Texture2D" uid="uid://x70s827ghgll" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_4.png" id="13_squy4"]
+[ext_resource type="Texture2D" uid="uid://bdsa857l6qb03" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_5.png" id="14_ugu44"]
+[ext_resource type="Texture2D" uid="uid://1fao4l854iwf" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_6.png" id="15_qxg40"]
+[ext_resource type="Texture2D" uid="uid://cjwr3lx330txp" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_7.png" id="16_f30e5"]
+[ext_resource type="Texture2D" uid="uid://dr5yc0aedkkfp" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_8.png" id="17_2q2hv"]
+[ext_resource type="Texture2D" uid="uid://b2e6n4sr3sp6p" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_9.png" id="18_e6dvj"]
+[ext_resource type="Texture2D" uid="uid://dqwt7kes3cmc4" path="res://Dice/Sprites/ParticleEffects/SavingAnimation/Save_10.png" id="19_weftc"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"null",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pants")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8psat")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ap14o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_x8cio")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3knmo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wghwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_r3xrd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bclua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_301d0")
+}],
+"loop": 0,
+"name": &"saved",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_fg2be")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dhf84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_182f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_squy4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ugu44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_qxg40")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_f30e5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2q2hv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_e6dvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_weftc")
+}],
+"loop": 0,
+"name": &"saving",
+"speed": 12.0
+}]

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c36g7qfwow64g"]
+
+[ext_resource type="Script" uid="uid://b73g2nwg66uu3" path="res://Dice/Dice.gd" id="1_yynlm"]
+[ext_resource type="SpriteFrames" uid="uid://vfnn180j7co3" path="res://Dice/Sprites/Mods/basic/basic_frames.tres" id="2_2rixr"]
+[ext_resource type="SpriteFrames" uid="uid://bc3asqped8mf5" path="res://Dice/Sprites/DecayAnimation/DecayAnimation.tres" id="2_yv8hk"]
+[ext_resource type="SpriteFrames" uid="uid://bwsfomurank4x" path="res://Dice/Sprites/ParticleEffects/SaveParticles.tres" id="4_m72j8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(136, 158)
+
+[node name="Dice" type="Node2D" unique_id=159313491]
+script = ExtResource("1_yynlm")
+
+[node name="MaskSprite" type="AnimatedSprite2D" parent="." unique_id=821350197]
+clip_children = 1
+sprite_frames = ExtResource("2_yv8hk")
+animation = &"stable"
+
+[node name="MainSprite" type="AnimatedSprite2D" parent="MaskSprite" unique_id=1775351008]
+sprite_frames = ExtResource("2_2rixr")
+animation = &"roll"
+
+[node name="ParticleSprite" type="AnimatedSprite2D" parent="." unique_id=207749195]
+visible = false
+sprite_frames = ExtResource("4_m72j8")
+animation = &"saving"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=391765106]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=256090456]
+shape = SubResource("RectangleShape2D_bhunq")
+
+[connection signal="input_event" from="Hitbox" to="." method="_on_hitbox_input_event"]

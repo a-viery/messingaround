@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cbf5ej4ppalwp"]
+
+[ext_resource type="Script" uid="uid://chm08x757vno5" path="res://Screens/TitleScreen/title_screen.gd" id="1_des2l"]
+
+[node name="TitleScreen" type="Node2D" unique_id=1690243769]
+script = ExtResource("1_des2l")
+
+[node name="PlayButton" type="Button" parent="." unique_id=1809002775]
+offset_left = 97.0
+offset_top = 56.0
+offset_right = 298.0
+offset_bottom = 87.0
+text = "Play! Woohoo Yeah Play !"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

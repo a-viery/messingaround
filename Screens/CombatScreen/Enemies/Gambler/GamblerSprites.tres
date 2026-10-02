@@ -1,0 +1,138 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://23jtuv7lkdlb"]
+
+[ext_resource type="Texture2D" uid="uid://b0tuqas8c5ocm" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_00.png" id="1_musnr"]
+[ext_resource type="Texture2D" uid="uid://b1rqkfjp8gis3" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_01.png" id="2_fqj4q"]
+[ext_resource type="Texture2D" uid="uid://d2fv70ynbcq10" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_02.png" id="3_int7l"]
+[ext_resource type="Texture2D" uid="uid://c6grnggfmirog" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_03.png" id="4_q7m2s"]
+[ext_resource type="Texture2D" uid="uid://bqq2sq77xne8r" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_04.png" id="5_m5kbv"]
+[ext_resource type="Texture2D" uid="uid://bh7u5djsc3a5" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_05.png" id="6_dnct7"]
+[ext_resource type="Texture2D" uid="uid://ho5i1brr61yd" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_06.png" id="7_v74e7"]
+[ext_resource type="Texture2D" uid="uid://bkxbajpxa782d" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_07.png" id="8_jp3w2"]
+[ext_resource type="Texture2D" uid="uid://b76w1dtuf8dfo" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_08.png" id="9_suu4i"]
+[ext_resource type="Texture2D" uid="uid://61ytxjqarbmu" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_09.png" id="10_xnrey"]
+[ext_resource type="Texture2D" uid="uid://dxeafym1ttqep" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_10.png" id="11_jwnb2"]
+[ext_resource type="Texture2D" uid="uid://dc6gigoqv0w8m" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_11.png" id="12_j004d"]
+[ext_resource type="Texture2D" uid="uid://cl7wishj5b6w7" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_12.png" id="13_wy2wv"]
+[ext_resource type="Texture2D" uid="uid://ciegbohiscyif" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_13.png" id="14_sfwa5"]
+[ext_resource type="Texture2D" uid="uid://b6ipbg84yimhc" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_14.png" id="15_3xhop"]
+[ext_resource type="Texture2D" uid="uid://dqlvnm7ulsfuh" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_15.png" id="16_dbhbv"]
+[ext_resource type="Texture2D" uid="uid://d3fy8it3d5tu7" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_16.png" id="17_yjuts"]
+[ext_resource type="Texture2D" uid="uid://8p86467dhhxy" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_17.png" id="18_lh0il"]
+[ext_resource type="Texture2D" uid="uid://dhtt5lr0raxc3" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_18.png" id="19_jynqe"]
+[ext_resource type="Texture2D" uid="uid://bwdonbnwi1xx0" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_19.png" id="20_0otg0"]
+[ext_resource type="Texture2D" uid="uid://b3fl2ygh3153t" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_20.png" id="21_hkrcx"]
+[ext_resource type="Texture2D" uid="uid://bgjk4ms2kb3j3" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_21.png" id="22_lf2o1"]
+[ext_resource type="Texture2D" uid="uid://bckp6ivrfud75" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_22.png" id="23_iwx26"]
+[ext_resource type="Texture2D" uid="uid://c2pvnbsp78y1d" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_23.png" id="24_p2tb2"]
+[ext_resource type="Texture2D" uid="uid://dusfboedjy70q" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_24.png" id="25_t3dwm"]
+[ext_resource type="Texture2D" uid="uid://dri80q51r7rpe" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_25.png" id="26_hhvpu"]
+[ext_resource type="Texture2D" uid="uid://056q8eovobi7" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_26.png" id="27_gwc1q"]
+[ext_resource type="Texture2D" uid="uid://qe2cll08rfx0" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_27.png" id="28_fw76b"]
+[ext_resource type="Texture2D" uid="uid://sbysj8l0yd3d" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_28.png" id="29_3ha3n"]
+[ext_resource type="Texture2D" uid="uid://cnootyaw604up" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_29.png" id="30_o36ch"]
+[ext_resource type="Texture2D" uid="uid://bk8tub626pup7" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_30.png" id="31_h1mc3"]
+[ext_resource type="Texture2D" uid="uid://iqh3vr845tb5" path="res://Screens/CombatScreen/Enemies/Gambler/Sprites/Idle/char_idle_31.png" id="32_pt66o"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_musnr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_fqj4q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_int7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_q7m2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_m5kbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dnct7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_v74e7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jp3w2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_suu4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xnrey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_jwnb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_j004d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_wy2wv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_sfwa5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_3xhop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_dbhbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_yjuts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_lh0il")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_jynqe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_0otg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_hkrcx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_lf2o1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_iwx26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_p2tb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_t3dwm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_hhvpu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_gwc1q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_fw76b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_3ha3n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_o36ch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_h1mc3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_pt66o")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 12.0
+}]

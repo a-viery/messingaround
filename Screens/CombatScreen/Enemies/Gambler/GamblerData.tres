@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://v3x7qfo70gnc"]
+
+[ext_resource type="Script" uid="uid://bc8rolxpy7adh" path="res://Dice/Scripts/DiceData.gd" id="1_u3nsl"]
+[ext_resource type="Resource" uid="uid://dmpemid2pw3te" path="res://Screens/CombatScreen/Enemies/Gambler/GamblerDice.tres" id="2_a7yat"]
+[ext_resource type="Script" uid="uid://bll3a7fs6xe4t" path="res://Screens/CombatScreen/Enemies/EnemyData.gd" id="3_a7yat"]
+[ext_resource type="SpriteFrames" uid="uid://23jtuv7lkdlb" path="res://Screens/CombatScreen/Enemies/Gambler/GamblerSprites.tres" id="4_gngua"]
+[ext_resource type="Resource" uid="uid://uix78hbrwpl5" path="res://Screens/CombatScreen/Enemies/Gambler/GamblerVoice.tres" id="5_gngua"]
+
+[resource]
+script = ExtResource("3_a7yat")
+name = "Gambler"
+loadout = Array[ExtResource("1_u3nsl")]([ExtResource("2_a7yat"), ExtResource("2_a7yat"), ExtResource("2_a7yat"), ExtResource("2_a7yat"), ExtResource("2_a7yat"), ExtResource("2_a7yat")])
+voicelines = ExtResource("5_gngua")
+spritesheet = ExtResource("4_gngua")
+metadata/_custom_type_script = "uid://bll3a7fs6xe4t"

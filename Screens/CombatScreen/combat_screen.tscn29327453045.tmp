@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://dcdmdpga54xkh"]
+
+[ext_resource type="Texture2D" uid="uid://cngirofp37ogk" path="res://Screens/CombatScreen/BattleSprites/Abacus/Abacus.png" id="1_6w0ox"]
+[ext_resource type="Script" uid="uid://1bvw2xr73wko" path="res://Screens/CombatScreen/BoardMaster.gd" id="1_ed6jc"]
+[ext_resource type="Texture2D" uid="uid://cae5ak0bc8580" path="res://Screens/CombatScreen/BattleSprites/Enemies/Enemy_Base.png" id="2_c2exc"]
+[ext_resource type="Script" uid="uid://4vf4oq758nei" path="res://Screens/CombatScreen/BoardVisuals.gd" id="2_hxdx1"]
+[ext_resource type="Texture2D" uid="uid://bx7i4ocga87gf" path="res://Screens/CombatScreen/BattleSprites/GambleHeads/Gamble_Heads.png" id="3_mtwao"]
+[ext_resource type="Texture2D" uid="uid://opcjbx3u3363" path="res://Screens/CombatScreen/BattleSprites/RerollQuery/Reroll_Query.png" id="4_g5nm5"]
+[ext_resource type="Texture2D" uid="uid://c56wpam664hhb" path="res://Screens/CombatScreen/BattleSprites/RoundLabel/Round_Label.png" id="4_tcpxr"]
+[ext_resource type="Texture2D" uid="uid://ycqmq70fki1y" path="res://Screens/CombatScreen/BattleSprites/Drawer/spr_drawer.png" id="5_lqrk3"]
+[ext_resource type="Texture2D" uid="uid://vr4oc3mycsun" path="res://Screens/CombatScreen/BattleSprites/RoundCounter/Round_Halt.png" id="5_mtwao"]
+[ext_resource type="Texture2D" uid="uid://d2tq3pju5sabc" path="res://Screens/CombatScreen/BattleSprites/Hourglass/DHourglass.png" id="6_5xay8"]
+[ext_resource type="Texture2D" uid="uid://buemvfq5l7aqn" path="res://Screens/CombatScreen/BattleSprites/BattleTable/Battle_Table.png" id="6_g5nm5"]
+[ext_resource type="Texture2D" uid="uid://g6cuwgy0f0or" path="res://Screens/CombatScreen/BattleSprites/GameBoard/Game_Board.png" id="7_5xay8"]
+
+[sub_resource type="Gradient" id="Gradient_tcpxr"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a32md"]
+gradient = SubResource("Gradient_tcpxr")
+
+[node name="BoardMaster" type="Node2D" unique_id=260917333]
+script = ExtResource("1_ed6jc")
+
+[node name="BoardVisuals" type="Node2D" parent="." unique_id=1518999475]
+script = ExtResource("2_hxdx1")
+
+[node name="Elements" type="Node2D" parent="BoardVisuals" unique_id=329125800]
+
+[node name="Background" type="Sprite2D" parent="BoardVisuals/Elements" unique_id=1184513073]
+visible = false
+position = Vector2(691, 410.68753)
+scale = Vector2(6.5683594, 906.62506)
+texture = SubResource("GradientTexture1D_a32md")
+
+[node name="TempBackGround" type="ColorRect" parent="BoardVisuals/Elements" unique_id=1816630236]
+offset_left = -56.0
+offset_top = -43.0
+offset_right = 1944.0
+offset_bottom = 1357.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Enemy" type="Sprite2D" parent="BoardVisuals/Elements" unique_id=1042464470]
+position = Vector2(960, 215)
+texture = ExtResource("2_c2exc")
+
+[node name="TableSprite" type="Sprite2D" parent="BoardVisuals/Elements" unique_id=1468835215]
+position = Vector2(960, 750)
+texture = ExtResource("6_g5nm5")
+
+[node name="SprDrawer" type="Sprite2D" parent="BoardVisuals/Elements" unique_id=755622516]
+position = Vector2(960, 1300)
+texture = ExtResource("5_lqrk3")
+
+[node name="RoundCount" type="Node2D" parent="BoardVisuals/Elements" unique_id=350576141]
+position = Vector2(200, 450)
+
+[node name="RoundLabel" type="Sprite2D" parent="BoardVisuals/Elements/RoundCount" unique_id=1734630750]
+position = Vector2(-80, 0)
+texture = ExtResource("4_tcpxr")
+
+[node name="RoundHand" type="Sprite2D" parent="BoardVisuals/Elements/RoundCount" unique_id=1730195789]
+position = Vector2(80, -50)
+texture = ExtResource("5_mtwao")
+
+[node name="Coin" type="Node2D" parent="BoardVisuals/Elements" unique_id=1367637266]
+position = Vector2(1720, 900)
+
+[node name="GambleHeads" type="Sprite2D" parent="BoardVisuals/Elements/Coin" unique_id=480004560]
+position = Vector2(-70, 0)
+texture = ExtResource("3_mtwao")
+
+[node name="RerollQuery" type="Sprite2D" parent="BoardVisuals/Elements/Coin" unique_id=421069602]
+position = Vector2(70, 0)
+texture = ExtResource("4_g5nm5")
+
+[node name="Board" type="Node2D" parent="BoardVisuals/Elements" unique_id=939519066]
+position = Vector2(950, 700)
+
+[node name="BoardSprite" type="Sprite2D" parent="BoardVisuals/Elements/Board" unique_id=52418160]
+texture = ExtResource("7_5xay8")
+
+[node name="Hourglass" type="Node2D" parent="BoardVisuals/Elements" unique_id=1394710204]
+position = Vector2(75, 600)
+
+[node name="Sprite" type="TextureButton" parent="BoardVisuals/Elements/Hourglass" unique_id=1492891364]
+offset_right = 198.0
+offset_bottom = 302.0
+pivot_offset = Vector2(99, 151)
+texture_normal = ExtResource("6_5xay8")
+texture_pressed = ExtResource("6_5xay8")
+texture_hover = ExtResource("6_5xay8")
+texture_disabled = ExtResource("6_5xay8")
+texture_focused = ExtResource("6_5xay8")
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Abacus" type="Node2D" parent="BoardVisuals/Elements" unique_id=2087968577]
+position = Vector2(1745, 600)
+
+[node name="Abacus" type="Sprite2D" parent="BoardVisuals/Elements/Abacus" unique_id=1142128879]
+texture = ExtResource("1_6w0ox")
+
+[node name="EnemyScore" type="Label" parent="BoardVisuals/Elements/Abacus" unique_id=760124602]
+offset_left = -99.0
+offset_top = -94.0
+offset_right = 93.0
+offset_bottom = -31.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 54
+text = "0"
+vertical_alignment = 1
+
+[node name="PlayerScore" type="Label" parent="BoardVisuals/Elements/Abacus" unique_id=794183888]
+offset_left = -99.0
+offset_top = 29.0
+offset_right = 93.0
+offset_bottom = 92.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 54
+text = "0"
+vertical_alignment = 1
+
+[node name="UI" type="CanvasLayer" parent="BoardVisuals" unique_id=343238959]
+
+[node name="Camera" type="Camera2D" parent="BoardVisuals" unique_id=1478499812]
+anchor_mode = 0
+
+[connection signal="pressed" from="BoardVisuals/Elements/Hourglass/Sprite" to="." method="_on_hourglass_clicked"]

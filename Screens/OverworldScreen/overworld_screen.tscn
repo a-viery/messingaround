@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b3eillsq6uuom"]
+
+[ext_resource type="Script" uid="uid://3cv2uh4ffwjy" path="res://Screens/OverworldScreen/overworld_screen.gd" id="1_uph0a"]
+
+[node name="OverworldScreen" type="Node2D" unique_id=1221528222]
+script = ExtResource("1_uph0a")
+
+[node name="CombatButton" type="Button" parent="." unique_id=1800321141]
+offset_left = 764.0
+offset_top = 108.0
+offset_right = 875.0
+offset_bottom = 139.0
+text = "Start Combat"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1131155086]
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1443396889]
+offset_left = 82.0
+offset_top = 45.0
+offset_right = 283.0
+offset_bottom = 87.0
+step = 5.0
+value = 50.0
+
+[node name="CheckBox" type="CheckBox" parent="." unique_id=221664459]
+offset_left = 121.0
+offset_top = 116.0
+offset_right = 145.0
+offset_bottom = 140.0
+
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1208111234]
+offset_left = 236.0
+offset_top = 120.0
+offset_right = 276.0
+offset_bottom = 140.0
+
+[connection signal="pressed" from="CombatButton" to="." method="_on_combat_button_pressed"]

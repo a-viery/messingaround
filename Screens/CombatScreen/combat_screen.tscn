@@ -1,0 +1,296 @@
+[gd_scene format=3 uid="uid://dcdmdpga54xkh"]
+
+[ext_resource type="Texture2D" uid="uid://cngirofp37ogk" path="res://Screens/CombatScreen/BattleSprites/Abacus/Abacus.png" id="1_6w0ox"]
+[ext_resource type="Script" uid="uid://1bvw2xr73wko" path="res://Screens/CombatScreen/BoardMaster.gd" id="1_ed6jc"]
+[ext_resource type="Script" uid="uid://4vf4oq758nei" path="res://Screens/CombatScreen/BoardVisuals.gd" id="2_hxdx1"]
+[ext_resource type="Script" uid="uid://bjak63cq3ni5t" path="res://Screens/CombatScreen/EnemyVisual.gd" id="3_dl5pk"]
+[ext_resource type="SpriteFrames" uid="uid://23jtuv7lkdlb" path="res://Screens/CombatScreen/Enemies/Gambler/GamblerSprites.tres" id="3_lqrk3"]
+[ext_resource type="Texture2D" uid="uid://ycqmq70fki1y" path="res://Screens/CombatScreen/BattleSprites/Drawer/spr_drawer.png" id="5_lqrk3"]
+[ext_resource type="Texture2D" uid="uid://d2tq3pju5sabc" path="res://Screens/CombatScreen/BattleSprites/Hourglass/DHourglass.png" id="6_5xay8"]
+[ext_resource type="Texture2D" uid="uid://buemvfq5l7aqn" path="res://Screens/CombatScreen/BattleSprites/BattleTable/Battle_Table.png" id="6_g5nm5"]
+[ext_resource type="Texture2D" uid="uid://g6cuwgy0f0or" path="res://Screens/CombatScreen/BattleSprites/GameBoard/Game_Board.png" id="7_5xay8"]
+[ext_resource type="Texture2D" uid="uid://uko25lxv27sn" path="res://Screens/CombatScreen/BattleSprites/RoundCounter/Round_Count1.png" id="7_dl5pk"]
+[ext_resource type="Script" uid="uid://ddy6d0d086202" path="res://Screens/CombatScreen/BattleSpriteHelpers/round_hand.gd" id="8_dl5pk"]
+[ext_resource type="Texture2D" uid="uid://ctbplo2k77ea0" path="res://sprites/UI_BACKPLATES/UI_Seagreen.png" id="13_7b6kx"]
+[ext_resource type="Texture2D" uid="uid://belwrgpe0w4nt" path="res://sprites/UI_BACKPLATES/UI_OffWhite.png" id="14_lqrk3"]
+[ext_resource type="FontFile" uid="uid://cxxats66lywsc" path="res://fonts/Trilby-Medium-Testing-BF67527396ec30c.otf" id="15_a30p5"]
+[ext_resource type="Script" uid="uid://vf0aji7dqyfx" path="res://Screens/CombatScreen/DiceInspector.gd" id="16_a30p5"]
+[ext_resource type="Texture2D" uid="uid://1wspqiwbv83i" path="res://Dice/Sprites/Mods/basic/faces/01.png" id="17_mtd82"]
+[ext_resource type="FontFile" uid="uid://dgorj0hkc7ta6" path="res://fonts/MetalBlackletter.ttf" id="17_v4smv"]
+
+[sub_resource type="Gradient" id="Gradient_tcpxr"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a32md"]
+gradient = SubResource("Gradient_tcpxr")
+
+[node name="BoardMaster" type="Node2D" unique_id=260917333]
+script = ExtResource("1_ed6jc")
+
+[node name="BoardVisuals" type="Node2D" parent="." unique_id=1518999475]
+script = ExtResource("2_hxdx1")
+
+[node name="Elements" type="Node2D" parent="BoardVisuals" unique_id=329125800]
+
+[node name="Background" type="Sprite2D" parent="BoardVisuals/Elements" unique_id=1184513073]
+visible = false
+position = Vector2(691, 410.68753)
+scale = Vector2(6.5683594, 906.62506)
+texture = SubResource("GradientTexture1D_a32md")
+
+[node name="TempBackGround" type="ColorRect" parent="BoardVisuals/Elements" unique_id=1816630236]
+offset_left = -56.0
+offset_top = -43.0
+offset_right = 1944.0
+offset_bottom = 1357.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Enemy" type="AnimatedSprite2D" parent="BoardVisuals/Elements" unique_id=2053505216]
+position = Vector2(892, 225)
+sprite_frames = ExtResource("3_lqrk3")
+animation = &"idle"
+script = ExtResource("3_dl5pk")
+
+[node name="EnemyAudio1" type="AudioStreamPlayer2D" parent="BoardVisuals/Elements/Enemy" unique_id=497186891]
+
+[node name="EnemyAudio2" type="AudioStreamPlayer2D" parent="BoardVisuals/Elements/Enemy" unique_id=1211948712]
+
+[node name="EnemyAudio3" type="AudioStreamPlayer2D" parent="BoardVisuals/Elements/Enemy" unique_id=70658616]
+
+[node name="EnemyAudio4" type="AudioStreamPlayer2D" parent="BoardVisuals/Elements/Enemy" unique_id=1904507097]
+
+[node name="TableSprite" type="Sprite2D" parent="BoardVisuals/Elements" unique_id=1468835215]
+position = Vector2(960, 720)
+texture = ExtResource("6_g5nm5")
+
+[node name="SprDrawer" type="Sprite2D" parent="BoardVisuals/Elements" unique_id=755622516]
+position = Vector2(961, 1297.75)
+scale = Vector2(1.0104276, 1.0079086)
+texture = ExtResource("5_lqrk3")
+
+[node name="RoundCount" type="Node2D" parent="BoardVisuals/Elements" unique_id=350576141]
+position = Vector2(200, 450)
+
+[node name="RoundHand" type="Sprite2D" parent="BoardVisuals/Elements/RoundCount" unique_id=1730195789]
+position = Vector2(-33.00002, -33)
+scale = Vector2(1.0401235, 1.0401236)
+texture = ExtResource("7_dl5pk")
+script = ExtResource("8_dl5pk")
+
+[node name="Board" type="Node2D" parent="BoardVisuals/Elements" unique_id=939519066]
+position = Vector2(950, 700)
+
+[node name="BoardSprite" type="Sprite2D" parent="BoardVisuals/Elements/Board" unique_id=52418160]
+position = Vector2(-59, -36)
+texture = ExtResource("7_5xay8")
+
+[node name="Hourglass" type="Node2D" parent="BoardVisuals/Elements" unique_id=1394710204]
+position = Vector2(75, 600)
+
+[node name="Sprite" type="TextureButton" parent="BoardVisuals/Elements/Hourglass" unique_id=1492891364]
+offset_left = -17.0
+offset_top = -1.0
+offset_right = 183.0
+offset_bottom = 301.0
+pivot_offset = Vector2(99, 151)
+texture_normal = ExtResource("6_5xay8")
+texture_pressed = ExtResource("6_5xay8")
+texture_hover = ExtResource("6_5xay8")
+texture_disabled = ExtResource("6_5xay8")
+texture_focused = ExtResource("6_5xay8")
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Abacus" type="Node2D" parent="BoardVisuals/Elements" unique_id=2087968577]
+position = Vector2(1751, 586)
+
+[node name="Abacus" type="Sprite2D" parent="BoardVisuals/Elements/Abacus" unique_id=1142128879]
+position = Vector2(-29, -27)
+texture = ExtResource("1_6w0ox")
+
+[node name="EnemyScore" type="Label" parent="BoardVisuals/Elements/Abacus" unique_id=760124602]
+offset_left = -127.0
+offset_top = -120.0
+offset_right = 65.0
+offset_bottom = -57.0
+theme_override_colors/font_color = Color(0.6862745, 0.12941177, 0.078431375, 1)
+theme_override_font_sizes/font_size = 54
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerScore" type="Label" parent="BoardVisuals/Elements/Abacus" unique_id=794183888]
+offset_left = -129.0
+offset_top = 3.0
+offset_right = 63.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.36078432, 0.57254905, 0.41568628, 1)
+theme_override_font_sizes/font_size = 54
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Highlight" type="Sprite2D" parent="BoardVisuals/Elements" unique_id=2022370529]
+modulate = Color(2.0739625, 0.9905714, 2.032285e-06, 0.4)
+z_index = 2
+position = Vector2(419.00006, 664.5)
+scale = Vector2(0.09791675, 0.6272084)
+texture = ExtResource("13_7b6kx")
+
+[node name="UI" type="CanvasLayer" parent="BoardVisuals" unique_id=343238959]
+follow_viewport_enabled = true
+
+[node name="DiceInspector" type="Control" parent="BoardVisuals/UI" unique_id=305823219]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1540.0
+offset_top = 800.0
+offset_right = 1580.0
+offset_bottom = 840.0
+script = ExtResource("16_a30p5")
+
+[node name="TextureRect" type="TextureRect" parent="BoardVisuals/UI/DiceInspector" unique_id=866181683]
+layout_mode = 0
+offset_right = 344.0
+offset_bottom = 180.0
+texture = ExtResource("14_lqrk3")
+expand_mode = 1
+
+[node name="Modifier" type="Label" parent="BoardVisuals/UI/DiceInspector" unique_id=1609156002]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 6.0
+offset_right = 245.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.16862746, 0.3019608, 0.50980395, 1)
+theme_override_constants/line_spacing = 7
+theme_override_font_sizes/font_size = 33
+text = "Placeholder"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="BoardVisuals/UI/DiceInspector" unique_id=1218782678]
+custom_maximum_size = Vector2(320, 74)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 38.0
+offset_right = 334.0
+offset_bottom = 138.0
+theme_override_colors/font_color = Color(0.34901962, 0.5137255, 0.7529412, 1)
+theme_override_fonts/font = ExtResource("15_a30p5")
+text = "For Holding Places"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FaceHolder" type="HBoxContainer" parent="BoardVisuals/UI/DiceInspector" unique_id=36008782]
+layout_mode = 0
+offset_left = -110.0
+offset_top = 88.0
+offset_right = 453.69446
+offset_bottom = 179.0
+theme_override_constants/separation = -35
+alignment = 1
+
+[node name="Face1" type="TextureRect" parent="BoardVisuals/UI/DiceInspector/FaceHolder" unique_id=1468780018]
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+texture = ExtResource("17_mtd82")
+expand_mode = 3
+
+[node name="Face2" type="TextureRect" parent="BoardVisuals/UI/DiceInspector/FaceHolder" unique_id=1814145440]
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+texture = ExtResource("17_mtd82")
+expand_mode = 3
+
+[node name="Face3" type="TextureRect" parent="BoardVisuals/UI/DiceInspector/FaceHolder" unique_id=1399194709]
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+texture = ExtResource("17_mtd82")
+expand_mode = 3
+
+[node name="Face4" type="TextureRect" parent="BoardVisuals/UI/DiceInspector/FaceHolder" unique_id=1259730277]
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+texture = ExtResource("17_mtd82")
+expand_mode = 3
+
+[node name="Face5" type="TextureRect" parent="BoardVisuals/UI/DiceInspector/FaceHolder" unique_id=749278707]
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+texture = ExtResource("17_mtd82")
+expand_mode = 3
+
+[node name="Face6" type="TextureRect" parent="BoardVisuals/UI/DiceInspector/FaceHolder" unique_id=1572282084]
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+texture = ExtResource("17_mtd82")
+expand_mode = 3
+
+[node name="BonusHolder" type="HBoxContainer" parent="BoardVisuals/UI/DiceInspector" unique_id=1661208080]
+layout_mode = 0
+offset_left = -193.0
+offset_top = 149.0
+offset_right = 541.0
+offset_bottom = 194.0
+theme_override_constants/separation = -54
+alignment = 1
+
+[node name="Bonus1" type="Label" parent="BoardVisuals/UI/DiceInspector/BonusHolder" unique_id=1484384575]
+custom_minimum_size = Vector2(110, 0)
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16862746, 0.3019608, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("17_v4smv")
+text = "0"
+horizontal_alignment = 1
+
+[node name="Bonus2" type="Label" parent="BoardVisuals/UI/DiceInspector/BonusHolder" unique_id=961514887]
+custom_minimum_size = Vector2(110, 0)
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16862746, 0.3019608, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("17_v4smv")
+text = "0"
+horizontal_alignment = 1
+
+[node name="Bonus3" type="Label" parent="BoardVisuals/UI/DiceInspector/BonusHolder" unique_id=459837079]
+custom_minimum_size = Vector2(110, 0)
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16862746, 0.3019608, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("17_v4smv")
+text = "0"
+horizontal_alignment = 1
+
+[node name="Bonus4" type="Label" parent="BoardVisuals/UI/DiceInspector/BonusHolder" unique_id=1821765138]
+custom_minimum_size = Vector2(110, 0)
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16862746, 0.3019608, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("17_v4smv")
+text = "0"
+horizontal_alignment = 1
+
+[node name="Bonus5" type="Label" parent="BoardVisuals/UI/DiceInspector/BonusHolder" unique_id=1213254023]
+custom_minimum_size = Vector2(110, 0)
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16862746, 0.3019608, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("17_v4smv")
+text = "0"
+horizontal_alignment = 1
+
+[node name="Bonus6" type="Label" parent="BoardVisuals/UI/DiceInspector/BonusHolder" unique_id=1013403557]
+custom_minimum_size = Vector2(110, 0)
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16862746, 0.3019608, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("17_v4smv")
+text = "0"
+horizontal_alignment = 1
+
+[node name="Camera" type="Camera2D" parent="BoardVisuals" unique_id=1478499812]
+anchor_mode = 0
+
+[connection signal="pressed" from="BoardVisuals/Elements/Hourglass/Sprite" to="." method="_on_hourglass_clicked"]

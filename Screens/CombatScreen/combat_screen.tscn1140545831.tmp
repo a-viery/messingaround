@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://dcdmdpga54xkh"]
+
+[ext_resource type="Texture2D" uid="uid://cngirofp37ogk" path="res://sprites/ABACUS/Abacus.png" id="1_6w0ox"]
+[ext_resource type="Script" uid="uid://brqpvo7cu1fps" path="res://Screens/CombatScreen/combat_screen.gd" id="1_tcpxr"]
+[ext_resource type="Texture2D" uid="uid://cae5ak0bc8580" path="res://sprites/ENEMY_BASE/Enemy_Base.png" id="2_c2exc"]
+[ext_resource type="Script" uid="uid://bjak63cq3ni5t" path="res://Screens/CombatScreen/enemy.gd" id="3_hxdx1"]
+[ext_resource type="Texture2D" uid="uid://bx7i4ocga87gf" path="res://sprites/GAMBLE_HEADS/Gamble_Heads.png" id="3_mtwao"]
+[ext_resource type="Texture2D" uid="uid://opcjbx3u3363" path="res://sprites/REROLL_QUERY/Reroll_Query.png" id="4_g5nm5"]
+[ext_resource type="Texture2D" uid="uid://c56wpam664hhb" path="res://sprites/ROUND_LABEL/Round_Label.png" id="4_tcpxr"]
+[ext_resource type="Script" uid="uid://be2urye02ce1v" path="res://Screens/CombatScreen/hourglass.gd" id="5_ed6jc"]
+[ext_resource type="Texture2D" uid="uid://ycqmq70fki1y" path="res://Screens/CombatScreen/BattleUI/spr_drawer.png" id="5_lqrk3"]
+[ext_resource type="Texture2D" uid="uid://vr4oc3mycsun" path="res://sprites/ROUND_COUNTER/Round_Halt.png" id="5_mtwao"]
+[ext_resource type="Texture2D" uid="uid://d2tq3pju5sabc" path="res://sprites/HOURGLASS/DHourglass.png" id="6_5xay8"]
+[ext_resource type="Texture2D" uid="uid://buemvfq5l7aqn" path="res://sprites/BATTLE_TABLE/Battle_Table.png" id="6_g5nm5"]
+[ext_resource type="Texture2D" uid="uid://g6cuwgy0f0or" path="res://sprites/GAME_BOARD/Game_Board.png" id="7_5xay8"]
+[ext_resource type="Script" uid="uid://ih2rt57cixx4" path="res://Screens/CombatScreen/gameplay_manager.gd" id="11_7b6kx"]
+[ext_resource type="Script" uid="uid://13fgahgh6q2r" path="res://Screens/CombatScreen/player_dice_slot.gd" id="14_a30p5"]
+[ext_resource type="Script" uid="uid://c4waktyqpwe4k" path="res://Screens/CombatScreen/enemy_slots.gd" id="15_mtd82"]
+[ext_resource type="Script" uid="uid://bs5wns4saxk6c" path="res://Screens/CombatScreen/enemy_slot.gd" id="16_v4smv"]
+[ext_resource type="PackedScene" uid="uid://o6tio45i5rfo" path="res://Dice/ScriptsNScenes/dice_inspect.tscn" id="17_mtd82"]
+
+[sub_resource type="Gradient" id="Gradient_tcpxr"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a32md"]
+gradient = SubResource("Gradient_tcpxr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(1034, 138)
+
+[node name="CombatScene" type="Node2D" unique_id=260917333]
+
+[node name="CombatScreen" type="Node2D" parent="." unique_id=329125800]
+script = ExtResource("1_tcpxr")
+
+[node name="Background" type="Sprite2D" parent="CombatScreen" unique_id=1184513073]
+visible = false
+position = Vector2(691, 410.68753)
+scale = Vector2(6.5683594, 906.62506)
+texture = SubResource("GradientTexture1D_a32md")
+
+[node name="TempBackGround" type="ColorRect" parent="CombatScreen" unique_id=1816630236]
+offset_left = -56.0
+offset_top = -43.0
+offset_right = 1264.0
+offset_bottom = 781.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Enemy" type="Sprite2D" parent="CombatScreen" unique_id=1042464470]
+position = Vector2(570, 125.00001)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_c2exc")
+script = ExtResource("3_hxdx1")
+
+[node name="TableSprite" type="Sprite2D" parent="CombatScreen" unique_id=1468835215]
+position = Vector2(576, 485.45)
+scale = Vector2(0.6, 0.6936592)
+texture = ExtResource("6_g5nm5")
+
+[node name="SprDrawer" type="Sprite2D" parent="CombatScreen" unique_id=755622516]
+position = Vector2(575, 791.99994)
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("5_lqrk3")
+
+[node name="RoundLabel" type="Sprite2D" parent="CombatScreen" unique_id=1734630750]
+position = Vector2(60, 265)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_tcpxr")
+
+[node name="Coin" type="Node2D" parent="CombatScreen" unique_id=1367637266]
+position = Vector2(570, 420)
+
+[node name="GambleHeads" type="Sprite2D" parent="CombatScreen/Coin" unique_id=480004560]
+position = Vector2(427, 127)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_mtwao")
+
+[node name="RerollQuery" type="Sprite2D" parent="CombatScreen/Coin" unique_id=421069602]
+position = Vector2(515, 110)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_g5nm5")
+
+[node name="RoundHalt" type="Sprite2D" parent="CombatScreen" unique_id=1730195789]
+position = Vector2(156, 220)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_mtwao")
+
+[node name="GameplayManager" type="Node2D" parent="CombatScreen" unique_id=1098364277]
+script = ExtResource("11_7b6kx")
+
+[node name="Hourglass" type="Node2D" parent="CombatScreen/GameplayManager" unique_id=1394710204]
+position = Vector2(70, 400)
+script = ExtResource("5_ed6jc")
+
+[node name="Sprite" type="TextureButton" parent="CombatScreen/GameplayManager/Hourglass" unique_id=1492891364]
+offset_left = -76.00001
+offset_top = -120.99999
+offset_right = 121.99999
+offset_bottom = 181.0
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(99, 151)
+texture_normal = ExtResource("6_5xay8")
+texture_pressed = ExtResource("6_5xay8")
+texture_hover = ExtResource("6_5xay8")
+texture_disabled = ExtResource("6_5xay8")
+texture_focused = ExtResource("6_5xay8")
+stretch_mode = 4
+
+[node name="Board" type="Node2D" parent="CombatScreen/GameplayManager" unique_id=939519066]
+position = Vector2(565, 410)
+
+[node name="BoardSprite" type="Sprite2D" parent="CombatScreen/GameplayManager/Board" unique_id=52418160]
+scale = Vector2(0.6, 0.60952383)
+texture = ExtResource("7_5xay8")
+
+[node name="PlayerSlots" type="Node2D" parent="CombatScreen/GameplayManager/Board" unique_id=116176085]
+position = Vector2(0, 57)
+
+[node name="Slot1" type="Node2D" parent="CombatScreen/GameplayManager/Board/PlayerSlots" unique_id=1856390751]
+position = Vector2(-286, 0)
+script = ExtResource("14_a30p5")
+hotkey = 1
+
+[node name="Slot2" type="Node2D" parent="CombatScreen/GameplayManager/Board/PlayerSlots" unique_id=1902279310]
+position = Vector2(-171, 0)
+script = ExtResource("14_a30p5")
+hotkey = 2
+
+[node name="Slot3" type="Node2D" parent="CombatScreen/GameplayManager/Board/PlayerSlots" unique_id=153375160]
+position = Vector2(-56, 0)
+script = ExtResource("14_a30p5")
+hotkey = 3
+
+[node name="Slot4" type="Node2D" parent="CombatScreen/GameplayManager/Board/PlayerSlots" unique_id=835857456]
+position = Vector2(58, 0)
+script = ExtResource("14_a30p5")
+hotkey = 4
+
+[node name="Slot5" type="Node2D" parent="CombatScreen/GameplayManager/Board/PlayerSlots" unique_id=131013100]
+position = Vector2(173, 0)
+script = ExtResource("14_a30p5")
+hotkey = 5
+
+[node name="Slot6" type="Node2D" parent="CombatScreen/GameplayManager/Board/PlayerSlots" unique_id=397110049]
+position = Vector2(288, 0)
+script = ExtResource("14_a30p5")
+hotkey = 6
+
+[node name="EnemySlots" type="Node2D" parent="CombatScreen/GameplayManager/Board" unique_id=314207486]
+position = Vector2(0, -55)
+script = ExtResource("15_mtd82")
+
+[node name="Slot1" type="Node2D" parent="CombatScreen/GameplayManager/Board/EnemySlots" unique_id=1915787132]
+position = Vector2(-286, 0)
+script = ExtResource("16_v4smv")
+
+[node name="Slot2" type="Node2D" parent="CombatScreen/GameplayManager/Board/EnemySlots" unique_id=593213486]
+position = Vector2(-171, 0)
+
+[node name="Slot3" type="Node2D" parent="CombatScreen/GameplayManager/Board/EnemySlots" unique_id=1935431828]
+position = Vector2(-56, 0)
+
+[node name="Slot4" type="Node2D" parent="CombatScreen/GameplayManager/Board/EnemySlots" unique_id=24667592]
+position = Vector2(58, 0)
+
+[node name="Slot5" type="Node2D" parent="CombatScreen/GameplayManager/Board/EnemySlots" unique_id=620597725]
+position = Vector2(173, 0)
+
+[node name="Slot6" type="Node2D" parent="CombatScreen/GameplayManager/Board/EnemySlots" unique_id=1369768753]
+position = Vector2(288, 0)
+
+[node name="Abacus" type="Node2D" parent="CombatScreen/GameplayManager" unique_id=2087968577]
+position = Vector2(1040, 360)
+
+[node name="Abacus" type="Sprite2D" parent="CombatScreen/GameplayManager/Abacus" unique_id=1142128879]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_6w0ox")
+
+[node name="EnemyScore" type="Label" parent="CombatScreen/GameplayManager/Abacus" unique_id=760124602]
+offset_left = -56.0
+offset_top = -50.5
+offset_right = 53.0
+offset_bottom = -24.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="PlayerScore" type="Label" parent="CombatScreen/GameplayManager/Abacus" unique_id=794183888]
+offset_left = -56.0
+offset_top = 23.5
+offset_right = 53.0
+offset_bottom = 49.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="Player" type="Node2D" parent="CombatScreen/GameplayManager" unique_id=44382125]
+position = Vector2(579, 795)
+
+[node name="DiceBag" type="Node2D" parent="CombatScreen/GameplayManager/Player" unique_id=368588213]
+
+[node name="ActiveInventory" type="Area2D" parent="CombatScreen/GameplayManager/Player" unique_id=1355870853]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombatScreen/GameplayManager/Player/ActiveInventory" unique_id=828947234]
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="CameraOrigin" type="Node2D" parent="CombatScreen" unique_id=1709008503]
+position = Vector2(576, 325)
+
+[node name="Camera2D" type="Camera2D" parent="CombatScreen/CameraOrigin" unique_id=1478499812]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=343238959]
+
+[node name="DiceInspect" parent="UI" unique_id=2002759676 instance=ExtResource("17_mtd82")]
+visible = false
+z_index = 100
+anchors_preset = -1
+anchor_right = 0.21700001
+anchor_bottom = 0.29500002
+offset_right = 0.015991211
+offset_bottom = -0.16000366
+mouse_filter = 1
+
+[connection signal="pressed" from="CombatScreen/GameplayManager/Hourglass/Sprite" to="CombatScreen/GameplayManager" method="_on_hourglass_pressed"]
+[connection signal="pressed" from="CombatScreen/GameplayManager/Hourglass/Sprite" to="CombatScreen/GameplayManager/Hourglass" method="_on_hourglass_pressed"]
