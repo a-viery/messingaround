@@ -15,6 +15,13 @@ var current_face := 1
 signal roll_finished
 signal special_finished
 
+# Sound hooks. Connected to the players under Sounds in Dice.tscn.
+signal rolled
+signal decayed
+signal saved
+signal picked_up
+signal placed
+
 enum team {
 	Opponent,
 	Player
@@ -52,6 +59,7 @@ func play_roll_animation() -> void:
 	main_sprite.stop()
 	main_sprite.frame = 0
 	main_sprite.play("roll")
+	rolled.emit()
 
 
 func _on_roll_animation_finished() -> void:
@@ -80,6 +88,7 @@ func _on_particle_animation_finished() -> void:
 
 func play_decay_animation() -> void:
 	mask_sprite.play("decay")
+	decayed.emit()
 
 func restore() -> void:
 	mask_sprite.play("stable")
@@ -92,6 +101,7 @@ func play_saving_animation() -> void:
 func play_save_animation() -> void:
 	particle_sprite.show()
 	particle_sprite.play("saved")
+	saved.emit()
 
 func _on_hitbox_input_event(
 	_viewport: Node,
@@ -102,6 +112,7 @@ func _on_hitbox_input_event(
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if drag_enabled:
 				DragHandler.start_drag(self)
+				picked_up.emit()
 
 
 var NUDGE_FORCE := 50.0

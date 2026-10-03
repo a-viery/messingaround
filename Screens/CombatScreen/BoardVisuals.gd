@@ -15,6 +15,11 @@ const DICE_SCENE := preload("uid://c36g7qfwow64g")
 
 var dice: Dictionary[int, Dice] = {}
 signal rolls_finished
+
+# Sound hooks. Connected to the players under BoardVisuals/Sounds in combat_screen.tscn.
+signal scored
+signal drawer_opened
+signal drawer_closed
 var rolls_remaining := 0
 
 # Hand Properties
@@ -163,6 +168,16 @@ func get_hand_position(index: int, count: int) -> Vector2:
 	return Vector2(x, HAND_Y)
 
 func scroll_camera(down: bool) -> void:
+	if camera_scrolled == down:
+		return
+
+	camera_scrolled = down
+
+	if down:
+		drawer_opened.emit()
+	else:
+		drawer_closed.emit()
+
 	var target_y := CAMERA_SCROLL_AMOUNT if down else 0.0
 
 	var tween := create_tween()
@@ -204,6 +219,7 @@ func socket_die(dice_id: int,side: BoardState.Side,slot_index: int) -> void:
 	)
 
 	die.nudge_enabled = false
+	die.placed.emit()
 
 	var tween := die.create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)
@@ -444,6 +460,8 @@ func play_decay_overlay(column: int) -> void:
 func animate_score(label: Label,change: float) -> void:
 	var old_score := float(label.text)
 	var new_score := old_score + change
+
+	scored.emit()
 
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cewa0vq3bqwas"
+path="res://.godot/imported/coin flip.wav-94bc5a3dadf00af7f5c384d011881d21.sample"
+
+[deps]
+
+source_file="res://sounds/sounds/coin flip.wav"
+dest_files=["res://.godot/imported/coin flip.wav-94bc5a3dadf00af7f5c384d011881d21.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

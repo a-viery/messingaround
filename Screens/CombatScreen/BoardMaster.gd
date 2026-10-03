@@ -5,6 +5,9 @@ extends Node2D
 @onready var dice_inspector: DiceInspector = $BoardVisuals/UI/DiceInspector
 @onready var visuals: BoardVisuals = $BoardVisuals
 
+# Sound hook. Connected to BoardVisuals/Sounds/Swap in combat_screen.tscn.
+signal dice_swapped
+
 var state: BoardState
 
 var current_game := 1
@@ -106,6 +109,7 @@ func handle_die_drop(die: Dice) -> void:
 			side,
 			slot_index
 		):
+			dice_swapped.emit()
 			visuals.refresh_from_state(state)
 		else:
 			visuals.return_die_to_hand(dice_id)
@@ -185,6 +189,7 @@ func handle_locked_die_drop(die: Dice) -> void:
 		BoardState.Side.PLAYER as Side,
 		target.y
 	):
+		dice_swapped.emit()
 		visuals.refresh_from_state(state)
 	else:
 		visuals.refresh_from_state(state)
@@ -197,6 +202,7 @@ func enemy_sort(swaps: Array[Vector2i]) -> void:
 			BoardState.Side.OPPONENT as Side,
 			swap.y
 		):
+			dice_swapped.emit()
 			visuals.refresh_from_state(state)
 
 			await get_tree().create_timer(1.0).timeout

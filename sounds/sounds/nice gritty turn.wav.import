@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bp4jr571u6yqd"
+path="res://.godot/imported/nice gritty turn.wav-ffddab8936c419d90832d60d9b975b5a.sample"
+
+[deps]
+
+source_file="res://sounds/sounds/nice gritty turn.wav"
+dest_files=["res://.godot/imported/nice gritty turn.wav-ffddab8936c419d90832d60d9b975b5a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

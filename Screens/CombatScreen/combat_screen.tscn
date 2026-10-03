@@ -293,4 +293,21 @@ horizontal_alignment = 1
 [node name="Camera" type="Camera2D" parent="BoardVisuals" unique_id=1478499812]
 anchor_mode = 0
 
+[node name="Sounds" type="Node" parent="BoardVisuals" unique_id=1203948580]
+
+[node name="Swap" type="AudioStreamPlayer" parent="BoardVisuals/Sounds" unique_id=1203948581]
+
+[node name="Score" type="AudioStreamPlayer" parent="BoardVisuals/Sounds" unique_id=1203948582]
+
+[node name="DrawerOpen" type="AudioStreamPlayer" parent="BoardVisuals/Sounds" unique_id=1203948583]
+
+[node name="DrawerClose" type="AudioStreamPlayer" parent="BoardVisuals/Sounds" unique_id=1203948584]
+
+[node name="Hourglass" type="AudioStreamPlayer" parent="BoardVisuals/Sounds" unique_id=1203948585]
+
 [connection signal="pressed" from="BoardVisuals/Elements/Hourglass/Sprite" to="." method="_on_hourglass_clicked"]
+[connection signal="dice_swapped" from="." to="BoardVisuals/Sounds/Swap" method="play"]
+[connection signal="scored" from="BoardVisuals" to="BoardVisuals/Sounds/Score" method="play"]
+[connection signal="drawer_opened" from="BoardVisuals" to="BoardVisuals/Sounds/DrawerOpen" method="play"]
+[connection signal="drawer_closed" from="BoardVisuals" to="BoardVisuals/Sounds/DrawerClose" method="play"]
+[connection signal="pressed" from="BoardVisuals/Elements/Hourglass/Sprite" to="BoardVisuals/Sounds/Hourglass" method="play"]

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cjp1axkqby2k4"
+path="res://.godot/imported/voiced whoosh.wav-98e5b49c118f14a53cd368742d2cfae3.sample"
+
+[deps]
+
+source_file="res://sounds/sounds/voiced whoosh.wav"
+dest_files=["res://.godot/imported/voiced whoosh.wav-98e5b49c118f14a53cd368742d2cfae3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

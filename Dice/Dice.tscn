@@ -30,4 +30,21 @@ animation = &"saving"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=256090456]
 shape = SubResource("RectangleShape2D_bhunq")
 
+[node name="Sounds" type="Node" parent="." unique_id=1203948571]
+
+[node name="Roll" type="AudioStreamPlayer" parent="Sounds" unique_id=1203948572]
+
+[node name="Decay" type="AudioStreamPlayer" parent="Sounds" unique_id=1203948573]
+
+[node name="Save" type="AudioStreamPlayer" parent="Sounds" unique_id=1203948574]
+
+[node name="Pickup" type="AudioStreamPlayer" parent="Sounds" unique_id=1203948575]
+
+[node name="Place" type="AudioStreamPlayer" parent="Sounds" unique_id=1203948576]
+
 [connection signal="input_event" from="Hitbox" to="." method="_on_hitbox_input_event"]
+[connection signal="rolled" from="." to="Sounds/Roll" method="play"]
+[connection signal="decayed" from="." to="Sounds/Decay" method="play"]
+[connection signal="saved" from="." to="Sounds/Save" method="play"]
+[connection signal="picked_up" from="." to="Sounds/Pickup" method="play"]
+[connection signal="placed" from="." to="Sounds/Place" method="play"]

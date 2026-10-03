@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b8p7rkr72f0jm"
+path="res://.godot/imported/hourglass maybe.wav-64e9dcc4059aa3f25fd97a7e8e8fe740.sample"
+
+[deps]
+
+source_file="res://sounds/sounds/hourglass maybe.wav"
+dest_files=["res://.godot/imported/hourglass maybe.wav-64e9dcc4059aa3f25fd97a7e8e8fe740.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
