@@ -5,13 +5,14 @@ extends Node2D
 @onready var dice_inspector: DiceInspector = $BoardVisuals/UI/DiceInspector
 @onready var visuals: BoardVisuals = $BoardVisuals
 
+# Sound hook. Connected to BoardVisuals/Sounds/Swap in combat_screen.tscn.
+signal dice_swapped
+
+## Swaps the player gets each sort phase. -1 for unlimited.
+@export var swap_limit := 2
+var swaps_left := 0
+
 var state: BoardState
-
-var current_game := 1
-var current_round := 1
-
-const MAX_GAMES := 2
-const MAX_ROUNDS := 4
 
 func _process(_delta: float) -> void:
 	update_dice_inspector()
@@ -50,9 +51,11 @@ func start_battle() -> void:
 	state.start_battle(enemy)
 	visuals.initialize(state)
 	visuals.load_enemy(enemy)
+	visuals.set_target_score(state.target_score)
+	visuals.set_swap_hand(swap_limit)
 
 func handle_die_drop(die: Dice) -> void:
-	if state.phase == BoardState.Phase.ROLL:
+	if state.phase != BoardState.Phase.BUILD:
 		handle_locked_die_drop(die)
 		return
 	var dice_id: int = visuals.get_dice_id(die)
@@ -106,6 +109,7 @@ func handle_die_drop(die: Dice) -> void:
 			side,
 			slot_index
 		):
+			dice_swapped.emit()
 			visuals.refresh_from_state(state)
 		else:
 			visuals.return_die_to_hand(dice_id)
@@ -123,6 +127,7 @@ func _on_hourglass_clicked() -> void:
 		BoardState.Phase.BUILD:
 			var results : Array[RollResult] = state.lock_in()
 			visuals.set_hand_drag_enabled(false, state)
+			visuals.set_player_slot_drag_enabled(false, state)
 			visuals.play_rolls(results, state)
 			visuals.scroll_camera(false)
 
@@ -139,8 +144,11 @@ func start_scoring() -> void:
 		await visuals.play_column_result(result, state)
 
 	await visuals.hide_column_highlight()
-	
-	queue_new_round()
+
+	if state.is_match_over():
+		finish_match()
+	else:
+		queue_new_round()
 	
 
 func play_column_result(result: ColumnScoreResult) -> void:
@@ -185,7 +193,14 @@ func handle_locked_die_drop(die: Dice) -> void:
 		BoardState.Side.PLAYER as Side,
 		target.y
 	):
+		dice_swapped.emit()
 		visuals.refresh_from_state(state)
+
+		if swap_limit != -1:
+			swaps_left -= 1
+			visuals.set_swap_hand(swaps_left)
+			if swaps_left == 0:
+				visuals.set_player_slot_drag_enabled(false, state)
 	else:
 		visuals.refresh_from_state(state)
 
@@ -197,12 +212,15 @@ func enemy_sort(swaps: Array[Vector2i]) -> void:
 			BoardState.Side.OPPONENT as Side,
 			swap.y
 		):
+			dice_swapped.emit()
 			visuals.refresh_from_state(state)
 
 			await get_tree().create_timer(1.0).timeout
 
 	state.phase = BoardState.Phase.PLAYER_SORT
-	visuals.set_player_slot_drag_enabled(true, state)
+	swaps_left = swap_limit
+	visuals.set_swap_hand(swaps_left)
+	visuals.set_player_slot_drag_enabled(swaps_left != 0, state)
 
 func _on_rolls_finished() -> void:
 	if state.phase != BoardState.Phase.ROLL:
@@ -230,30 +248,23 @@ func states_to_data(input : Array[SlotState]):
 	return output
 
 func get_enemy_sort_swaps(input) -> Array[Vector2i]:
-	return enemy.sorter.sort(input)
+	var swaps := enemy.sorter.sort(input)
+
+	# Keep only the first swaps the sorter wants, up to the enemy's limit.
+	if enemy.swap_limit != -1 and swaps.size() > enemy.swap_limit:
+		swaps.resize(enemy.swap_limit)
+
+	return swaps
 
 func queue_new_round() -> void:
-	if current_round >= MAX_ROUNDS:
-		queue_new_game()
-	else:
-		current_round+=1
-		var results : Array[ActionResult] = state.start_round()
-		await visuals.start_round(results, state)
-		state.socket_enemy_dice()
-		visuals.refresh_from_state(state)
-		visuals.set_hand_drag_enabled(true, state)
-		visuals.set_round_hand(current_round)
-		
-func queue_new_game() -> void:
-	current_round = 0
-	if current_game >= MAX_GAMES:
-		finish_match()
-	else:
-		current_game+=1
-		var results : Array[ActionResult] = state.start_game()
-		await visuals.start_game(results, state)
-		await queue_new_round()
+	var results : Array[ActionResult] = state.start_round()
+	await visuals.start_round(results, state)
+	state.socket_enemy_dice()
+	visuals.refresh_from_state(state)
+	visuals.set_hand_drag_enabled(true, state)
+	# Socketed dice can be pulled back to hand during build.
+	visuals.set_player_slot_drag_enabled(true, state)
+	visuals.set_swap_hand(swap_limit)
 
-		
 func finish_match() -> void:
-	pass
+	visuals.show_match_result(state.player_score > state.opponent_score)

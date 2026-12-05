@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i27070gdng7q"
-path="res://.godot/imported/cracked_roll_14.png-f947ebcbfacc3e7e12ca7abd418cc7f3.ctex"
+path="res://.godot/imported/Cracked_roll_14.png-8021621fa995b1fc42a5a029328cbd0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Dice/Sprites/Mods/cracked/roll/cracked_roll_14.png"
-dest_files=["res://.godot/imported/cracked_roll_14.png-f947ebcbfacc3e7e12ca7abd418cc7f3.ctex"]
+source_file="res://Dice/Sprites/Mods/cracked/roll/Cracked_roll_14.png"
+dest_files=["res://.godot/imported/Cracked_roll_14.png-8021621fa995b1fc42a5a029328cbd0b.ctex"]
 
 [params]
 

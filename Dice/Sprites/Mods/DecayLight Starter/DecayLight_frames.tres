@@ -1,0 +1,119 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cv7s36mx52ydn"]
+
+[ext_resource type="Texture2D" uid="uid://buee8ij7x64a4" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_00.png" id="1_uk331"]
+[ext_resource type="Texture2D" uid="uid://ltkp1se63201" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_01.png" id="2_6a732"]
+[ext_resource type="Texture2D" uid="uid://l4vhe234jmey" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_02.png" id="3_sp7gr"]
+[ext_resource type="Texture2D" uid="uid://brjmxsmobq133" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_03.png" id="4_k8ov4"]
+[ext_resource type="Texture2D" uid="uid://ct5bygkr7877n" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_04.png" id="5_8eyfq"]
+[ext_resource type="Texture2D" uid="uid://cydmejulve0hr" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_05.png" id="6_wwm0q"]
+[ext_resource type="Texture2D" uid="uid://cmukj7vlmgjcp" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_06.png" id="7_bg5xp"]
+[ext_resource type="Texture2D" uid="uid://cf6mxd30eegi" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_07.png" id="8_meki5"]
+[ext_resource type="Texture2D" uid="uid://bsdq4jfvc6xfk" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_08.png" id="9_31ecw"]
+[ext_resource type="Texture2D" uid="uid://xn1xd4rv35vp" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_09.png" id="10_36pxa"]
+[ext_resource type="Texture2D" uid="uid://clkftq44ocnfg" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_10.png" id="11_p6paw"]
+[ext_resource type="Texture2D" uid="uid://cmxqay1g5vrwt" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_11.png" id="12_d6d3e"]
+[ext_resource type="Texture2D" uid="uid://b60jtqrhtkc1y" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_12.png" id="13_en45u"]
+[ext_resource type="Texture2D" uid="uid://dhsblmmvexyrd" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_13.png" id="14_sq7vw"]
+[ext_resource type="Texture2D" uid="uid://cpd8i5yrf6od8" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_14.png" id="15_4vrs8"]
+[ext_resource type="Texture2D" uid="uid://vf0is8o7e3vq" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_15.png" id="16_vnswg"]
+[ext_resource type="Texture2D" uid="uid://bk4qgc2mxnqfl" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_16.png" id="17_6kc2b"]
+[ext_resource type="Texture2D" uid="uid://ctpagr2rln5r6" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_17.png" id="18_yrrwd"]
+[ext_resource type="Texture2D" uid="uid://cff50gas48uj5" path="res://Dice/Sprites/Mods/DecayLight Starter/Roll/DecayLight_Roll_18.png" id="19_1823j"]
+[ext_resource type="Texture2D" uid="uid://ck3dgxr8uwr1n" path="res://Dice/Sprites/Mods/DecayLight Starter/DecayLight_Neutral.png" id="20_03wld"]
+[ext_resource type="Texture2D" uid="uid://pg0tdn4ls7m7" path="res://Dice/Sprites/Mods/DecayLight Starter/Faces/DecayLight_Starter_0000_1.png" id="21_q1fg1"]
+[ext_resource type="Texture2D" uid="uid://byysnibp5yejw" path="res://Dice/Sprites/Mods/DecayLight Starter/Faces/DecayLight_Starter_0001_2.png" id="22_urrs2"]
+[ext_resource type="Texture2D" uid="uid://dn2o1l08vrh7d" path="res://Dice/Sprites/Mods/DecayLight Starter/Faces/DecayLight_Starter_0002_3.png" id="23_4jhqi"]
+[ext_resource type="Texture2D" uid="uid://buf8tngkklr4w" path="res://Dice/Sprites/Mods/DecayLight Starter/Faces/DecayLight_Starter_0003_4.png" id="24_wgqmh"]
+[ext_resource type="Texture2D" uid="uid://cv0c7oewqrcu0" path="res://Dice/Sprites/Mods/DecayLight Starter/Faces/DecayLight_Starter_0004_5.png" id="25_72isl"]
+[ext_resource type="Texture2D" uid="uid://i2liub5kyg54" path="res://Dice/Sprites/Mods/DecayLight Starter/Faces/DecayLight_Starter_0005_6.png" id="26_pjmmt"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uk331")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6a732")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sp7gr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k8ov4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8eyfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wwm0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bg5xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_meki5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_31ecw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_36pxa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_p6paw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_d6d3e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_en45u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_sq7vw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_4vrs8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_vnswg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_6kc2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_yrrwd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_1823j")
+}],
+"loop": 0,
+"name": &"roll",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_03wld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_q1fg1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_urrs2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_4jhqi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_wgqmh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_72isl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_pjmmt")
+}],
+"loop": 0,
+"name": &"stable",
+"speed": 0.0
+}]

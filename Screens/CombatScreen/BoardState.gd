@@ -38,6 +38,7 @@ var opponent_banked_saves : Array[DiceState] = []
 
 var player_score := 0.0
 var opponent_score := 0.0
+var target_score := 0.0
 
 
 func _init() -> void:
@@ -120,6 +121,7 @@ func start_battle(enemy: EnemyData) -> void:
 
 	player_score = 0.0
 	opponent_score = 0.0
+	target_score = enemy.target_score
 
 	for slot: SlotState in player_slots:
 		slot.dice_id = -1
@@ -143,10 +145,15 @@ func start_battle(enemy: EnemyData) -> void:
 	socket_enemy_dice()
 
 func socket_enemy_dice() -> void:
-	var temp_opponent_dice := opponent_dice.duplicate()
+	# Only dice not already on the board can fill empty slots.
+	var temp_opponent_dice := opponent_dice.filter(
+		func(die: DiceState) -> bool: return find_die_slot(die.id).x == -1
+	)
 
 	for slot in opponent_slots:
 		if slot.status == SlotState.Status.DECAYED:
+			continue
+		if slot.dice_id != -1:
 			continue
 		if temp_opponent_dice.is_empty():
 			return
@@ -378,19 +385,27 @@ func start_round() -> Array[ActionResult]:
 	for die: DiceState in dice.values():
 		results.append(die.on_round_end(self))
 
+	# Decayed dice leave the board. Surviving dice stay socketed.
+	for slot: SlotState in player_slots:
+		if slot.dice_id != -1 and dice[slot.dice_id].is_decayed:
+			slot.dice_id = -1
+
+	for slot: SlotState in opponent_slots:
+		slot.dice_id = -1
+
 	# Decayed dice come back as a fresh copy of their base data.
 	for die: DiceState in dice.values():
 		if die.is_decayed:
 			die.refresh()
-
-	# Remove dice from slots.
-	for slot: SlotState in player_slots:
-		slot.dice_id = -1
-
-	for slot: SlotState in opponent_slots:
-		slot.dice_id = -1
 		
 	return results
+
+
+## The match ends once either side reaches the target. A tie plays another round.
+func is_match_over() -> bool:
+	if player_score < target_score and opponent_score < target_score:
+		return false
+	return player_score != opponent_score
 
 
 func start_game() -> Array[ActionResult]:

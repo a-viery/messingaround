@@ -1,0 +1,119 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cxefad0jmc2p5"]
+
+[ext_resource type="Texture2D" uid="uid://cukfvkvcw1ut7" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_00.png" id="1_23pyj"]
+[ext_resource type="Texture2D" uid="uid://c3gixvvtocokq" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_01.png" id="2_316fc"]
+[ext_resource type="Texture2D" uid="uid://xe2w0m086cft" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_02.png" id="3_6bu7l"]
+[ext_resource type="Texture2D" uid="uid://b6tw152rp1lfm" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_03.png" id="4_6xgei"]
+[ext_resource type="Texture2D" uid="uid://dpkbp8di14k2i" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_04.png" id="5_gvd7t"]
+[ext_resource type="Texture2D" uid="uid://b4spsmcsun468" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_05.png" id="6_if0ok"]
+[ext_resource type="Texture2D" uid="uid://bbwoy0u583fqr" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_06.png" id="7_5c4q7"]
+[ext_resource type="Texture2D" uid="uid://bax65ap8lj6m6" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_07.png" id="8_4v12y"]
+[ext_resource type="Texture2D" uid="uid://b183wb1ww8ejm" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_08.png" id="9_l0yt5"]
+[ext_resource type="Texture2D" uid="uid://by7xrwonb1idc" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_09.png" id="10_ii6dl"]
+[ext_resource type="Texture2D" uid="uid://d3ooih252j6f" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_10.png" id="11_0av2c"]
+[ext_resource type="Texture2D" uid="uid://ckwfydxsyxv86" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_11.png" id="12_yhef5"]
+[ext_resource type="Texture2D" uid="uid://wboqmej0l412" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_12.png" id="13_hhhkh"]
+[ext_resource type="Texture2D" uid="uid://dl6a4lymdu0ho" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_13.png" id="14_nasop"]
+[ext_resource type="Texture2D" uid="uid://b47y5ibbo3ok5" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_14.png" id="15_0xyco"]
+[ext_resource type="Texture2D" uid="uid://bhll4bu3w51uu" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_15.png" id="16_slwek"]
+[ext_resource type="Texture2D" uid="uid://bern2sdtmvere" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_16.png" id="17_2fnl5"]
+[ext_resource type="Texture2D" uid="uid://bepqmipddrj4i" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_17.png" id="18_jqtqm"]
+[ext_resource type="Texture2D" uid="uid://cg6ufk58l4qqi" path="res://Dice/Sprites/Mods/Save Starter/Roll/1Starter_Roll_18.png" id="19_7cy4v"]
+[ext_resource type="Texture2D" uid="uid://dxsya3ogp36jl" path="res://Dice/Sprites/Mods/Save Starter/1Starter_Neutral.png" id="20_voak3"]
+[ext_resource type="Texture2D" uid="uid://p7cyp2kcyckj" path="res://Dice/Sprites/Mods/Save Starter/Faces/1Starter_Faces_1.png" id="21_p38q3"]
+[ext_resource type="Texture2D" uid="uid://btwrcg7tjm8pm" path="res://Dice/Sprites/Mods/Save Starter/Faces/1Starter_Faces_2.png" id="22_clf53"]
+[ext_resource type="Texture2D" uid="uid://cddoho7tobrt7" path="res://Dice/Sprites/Mods/Save Starter/Faces/1Starter_Faces_3.png" id="23_aohv3"]
+[ext_resource type="Texture2D" uid="uid://cmbj2yrl8gy12" path="res://Dice/Sprites/Mods/Save Starter/Faces/1Starter_Faces_4.png" id="24_50pfj"]
+[ext_resource type="Texture2D" uid="uid://bci0g2mdyon6u" path="res://Dice/Sprites/Mods/Save Starter/Faces/1Starter_Faces_5.png" id="25_6bdvp"]
+[ext_resource type="Texture2D" uid="uid://dgwyyg4ywmhdp" path="res://Dice/Sprites/Mods/Save Starter/Faces/1Starter_Faces_6.png" id="26_adgy8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_23pyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_316fc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6bu7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6xgei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gvd7t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_if0ok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5c4q7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4v12y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_l0yt5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ii6dl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_0av2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_yhef5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_hhhkh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_nasop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_0xyco")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_slwek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2fnl5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_jqtqm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_7cy4v")
+}],
+"loop": 0,
+"name": &"roll",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_voak3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_p38q3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_clf53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_aohv3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_50pfj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_6bdvp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_adgy8")
+}],
+"loop": 0,
+"name": &"stable",
+"speed": 0.0
+}]

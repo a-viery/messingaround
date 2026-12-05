@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DiceData" format=3 uid="uid://tdea60dxhskh"]
+
+[ext_resource type="Script" uid="uid://bc8rolxpy7adh" path="res://Dice/Scripts/DiceData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://jyp0lredwfyi" path="res://Dice/Modifiers/Types/Basic.gd" id="2_basic"]
+[ext_resource type="SpriteFrames" uid="uid://cv7s36mx52ydn" path="res://Dice/Sprites/Mods/DecayLight Starter/DecayLight_frames.tres" id="2_v6xt5"]
+
+[sub_resource type="Resource" id="Resource_mod"]
+script = ExtResource("2_basic")
+name = "Decay"
+description = "A die weighted toward 6s."
+spritesheet = ExtResource("2_v6xt5")
+metadata/_custom_type_script = "uid://jyp0lredwfyi"
+
+[resource]
+script = ExtResource("1_data")
+faces = Array[int]([3, 4, 6, 6, 6, 6])
+modifier = SubResource("Resource_mod")
+metadata/_custom_type_script = "uid://bc8rolxpy7adh"

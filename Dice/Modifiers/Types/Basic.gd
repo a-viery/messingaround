@@ -6,4 +6,4 @@ func _init() -> void:
 	name = "Basic"
 	description = "A Completely Normal Die"
 	rarity = Tier.STARTER
-	spritesheet = preload("uid://vfnn180j7co3")
+	spritesheet = preload("res://Dice/Sprites/Mods/Basic/Basic_frames.tres")

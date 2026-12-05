@@ -9,12 +9,18 @@ const DICE_SCENE := preload("uid://c36g7qfwow64g")
 @onready var decay_overlay: Texture2D = preload("uid://bhp7l2jwxqy0y")
 @onready var enemy_score: Label = $Elements/Abacus/EnemyScore
 @onready var player_score: Label = $Elements/Abacus/PlayerScore
+@onready var target_score: Label = $Elements/Abacus/TargetScore
 
 @onready var round_hand: RoundHand = $Elements/RoundCount/RoundHand
 @onready var enemy: EnemySprite = $Elements/Enemy
 
 var dice: Dictionary[int, Dice] = {}
 signal rolls_finished
+
+# Sound hooks. Connected to the players under BoardVisuals/Sounds in combat_screen.tscn.
+signal scored
+signal drawer_opened
+signal drawer_closed
 var rolls_remaining := 0
 
 # Hand Properties
@@ -35,16 +41,16 @@ var camera_scrolled := false
 const SLOT_RADIUS := 75.0
 
 const SLOT_X := [
-	420.0,
-	604.0,
-	800.0,
-	986.0,
-	1176.0,
-	1366.0
+	478.0,
+	667.0,
+	859.0,
+	1049.0,
+	1239.0,
+	1429.0
 ]
 
-const OPPONENT_Y := 575.0
-const PLAYER_Y := 753.0
+const OPPONENT_Y := 686.0
+const PLAYER_Y := 867.0
 var decay_overlays: Array[Sprite2D] = []
 
 func _ready() -> void:
@@ -163,6 +169,16 @@ func get_hand_position(index: int, count: int) -> Vector2:
 	return Vector2(x, HAND_Y)
 
 func scroll_camera(down: bool) -> void:
+	if camera_scrolled == down:
+		return
+
+	camera_scrolled = down
+
+	if down:
+		drawer_opened.emit()
+	else:
+		drawer_closed.emit()
+
 	var target_y := CAMERA_SCROLL_AMOUNT if down else 0.0
 
 	var tween := create_tween()
@@ -204,6 +220,7 @@ func socket_die(dice_id: int,side: BoardState.Side,slot_index: int) -> void:
 	)
 
 	die.nudge_enabled = false
+	die.placed.emit()
 
 	var tween := die.create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)
@@ -445,6 +462,8 @@ func animate_score(label: Label,change: float) -> void:
 	var old_score := float(label.text)
 	var new_score := old_score + change
 
+	scored.emit()
+
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)
 	tween.set_ease(Tween.EASE_OUT)
@@ -491,14 +510,15 @@ func hide_column_highlight() -> void:
 	await tween.finished
 
 func start_round(results : Array[ActionResult], state: BoardState) -> void:
-	for dice_id: int in dice:
-		return_die_to_hand(dice_id)
 	for die : Dice in dice.values():
 		# Dice hidden by their decay animation come back as their refreshed version.
 		if not die.visible:
 			die.restore()
 		die.set_face(0)
-		
+
+	# Surviving dice stay socketed, decayed dice return to hand.
+	refresh_from_state(state)
+
 	await get_tree().create_timer(1.0).timeout
 
 func start_game(results: Array[ActionResult], state: BoardState) -> void:
@@ -523,8 +543,15 @@ func start_game(results: Array[ActionResult], state: BoardState) -> void:
 	await get_tree().create_timer(0.5).timeout
 
 		
-func set_round_hand(round_num : int) -> void:
-	round_hand.set_round(round_num)
+func set_swap_hand(swaps_left : int) -> void:
+	round_hand.set_round(swaps_left)
+
+func set_target_score(target: float) -> void:
+	target_score.text = str(int(target))
+
+# Placeholder until there's a proper end screen.
+func show_match_result(player_won: bool) -> void:
+	target_score.text = "WIN" if player_won else "LOSE"
 
 func load_enemy(enemydata: EnemyData):
 	enemy.load_enemy(enemydata)

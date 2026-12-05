@@ -1,5 +1,10 @@
 extends Node
 
+const SAVE_STRONG: DiceData = preload("res://Dice/starters/SaveStrong.tres")
+const SAVE_LIGHT: DiceData = preload("res://Dice/starters/SaveLight.tres")
+const DECAY_STRONG: DiceData = preload("res://Dice/starters/DecayStrong.tres")
+const DECAY_LIGHT: DiceData = preload("res://Dice/starters/DecayLight.tres")
+const BONUS: DiceData = preload("res://Dice/starters/Bonus.tres")
 
 var bag: Array[DiceData] = []
 var loadout: Array[DiceData] = []
@@ -9,28 +14,8 @@ func start_new_run() -> void:
 	bag.clear()
 	loadout.clear()
 
-	for i in 6:
-		var faces: Array[int] = [1, 2, 3, 4, 5, 6]
-		var bonuses: Array[int] = [0, 0, 0, 0, 0, 0]
-		var modifier := BasicModifier.new()
-		var new_die := DiceData.new(faces, bonuses, modifier)
-		bag.append(new_die)
-	for i in 6:
-		var faces: Array[int] = [1, 2, 3, 4, 5, 6]
-		var bonuses: Array[int] = [0, 0, 0, 0, 0, 0]
-		var modifier := AtomicModifier.new()
-		var new_die := DiceData.new(faces, bonuses, modifier)
-		bag.append(new_die)
-	for i in 6:
-		var faces: Array[int] = [1, 2, 3, 4, 5, 6]
-		var bonuses: Array[int] = [0, 0, 0, 0, 0, 0]
-		var modifier := CrackedModifier.new()
-		var new_die := DiceData.new(faces, bonuses, modifier)
-		bag.append(new_die)
-	for i in 6:
-		var faces: Array[int] = [1, 2, 3, 4, 5, 6]
-		var bonuses: Array[int] = [0, 0, 0, 0, 0, 0]
-		var modifier := LuckyModifier.new()
-		var new_die := DiceData.new(faces, bonuses, modifier)
-		bag.append(new_die)
+	for data: DiceData in [SAVE_STRONG, SAVE_LIGHT, DECAY_STRONG, DECAY_LIGHT, BONUS]:
+		bag.append(data.duplicate(true))
+	for i in 3:
+		bag.append(DiceData.new())
 	loadout = bag.duplicate()

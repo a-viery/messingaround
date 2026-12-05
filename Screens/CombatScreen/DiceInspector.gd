@@ -4,19 +4,19 @@ extends Control
 @onready var modifier: Label = $Modifier
 @onready var description: Label = $Description
 
-@onready var face_1: TextureRect = $FaceHolder/Face1
-@onready var face_2: TextureRect = $FaceHolder/Face2
-@onready var face_3: TextureRect = $FaceHolder/Face3
-@onready var face_4: TextureRect = $FaceHolder/Face4
-@onready var face_5: TextureRect = $FaceHolder/Face5
-@onready var face_6: TextureRect = $FaceHolder/Face6
+@onready var face_1: TextureRect = $"../DiceFaces/Face1"
+@onready var face_2: TextureRect = $"../DiceFaces/Face2"
+@onready var face_3: TextureRect = $"../DiceFaces/Face3"
+@onready var face_4: TextureRect = $"../DiceFaces/Face4"
+@onready var face_5: TextureRect = $"../DiceFaces/Face5"
+@onready var face_6: TextureRect = $"../DiceFaces/Face6"
 
-@onready var bonus_1: Label = $BonusHolder/Bonus1
-@onready var bonus_2: Label = $BonusHolder/Bonus2
-@onready var bonus_3: Label = $BonusHolder/Bonus3
-@onready var bonus_4: Label = $BonusHolder/Bonus4
-@onready var bonus_5: Label = $BonusHolder/Bonus5
-@onready var bonus_6: Label = $BonusHolder/Bonus6
+@onready var bonus_1: Label = $"../DiceFaces/Bonus1"
+@onready var bonus_2: Label = $"../DiceFaces/Bonus2"
+@onready var bonus_3: Label = $"../DiceFaces/Bonus3"
+@onready var bonus_4: Label = $"../DiceFaces/Bonus4"
+@onready var bonus_5: Label = $"../DiceFaces/Bonus5"
+@onready var bonus_6: Label = $"../DiceFaces/Bonus6"
 
 
 func inspect_dice(dice_state: DiceState) -> void:
