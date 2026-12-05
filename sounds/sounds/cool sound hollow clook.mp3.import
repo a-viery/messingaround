@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bf2fgh8yj1mbj"
+path="res://.godot/imported/cool sound hollow clook.mp3-529576c781d5aa4ba76cb8871e44c558.mp3str"
+
+[deps]
+
+source_file="res://sounds/sounds/cool sound hollow clook.mp3"
+dest_files=["res://.godot/imported/cool sound hollow clook.mp3-529576c781d5aa4ba76cb8871e44c558.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

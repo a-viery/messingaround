@@ -8,10 +8,13 @@ extends Node2D
 # Sound hook. Connected to BoardVisuals/Sounds/Swap in combat_screen.tscn.
 signal dice_swapped
 
+<<<<<<< HEAD
 ## Swaps the player gets each sort phase. -1 for unlimited.
 @export var swap_limit := 2
 var swaps_left := 0
 
+=======
+>>>>>>> 59349f6983d4cc189e37f33e530bf076cec4949a
 var state: BoardState
 
 func _process(_delta: float) -> void:
